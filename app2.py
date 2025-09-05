@@ -1,10 +1,10 @@
 import streamlit as st
-import pickle
+import joblib
 import numpy as np
 
 # Load model
 with open("churn_25_model.pkl", "rb") as f:
-    model = pickle.load(f)
+    model = joblib.load(f)
 
 
 st.markdown("<h1 style='text-align: center; color: #1E90FF;'>📊 Customer Churn Prediction App</h1>", unsafe_allow_html=True)
@@ -77,3 +77,4 @@ if st.button("Predict"):
 proba = model.predict_proba(features)[0][1] * 100
 
 st.metric(label="Churn Probability", value=f"{proba:.2f}%")
+
